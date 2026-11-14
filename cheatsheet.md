@@ -1,2 +1,56 @@
-fillna(0): preencher nulos, devolve cópia, guardar numa variável
-.str.title(): maiúscula em cada palavra. Texto numa series leva .str
+# Cheatsheet
+
+## Esqueço-me destas (rever)
+- `fillna(0)`: preencher nulos. Devolve cópia, guardar numa variável.
+- `.str.title()`: maiúscula em cada palavra. Texto numa Series leva `.str.`
+
+## Armadilhas
+- Métodos que devolvem cópia (`sort_values`, `fillna`, `.str.strip`): guardar o resultado, senão o original não muda.
+- `["customer"]` é a chave de texto fixa; `[customer]` é a variável. Sem erro, mas resultado errado.
+- `>` é estritamente maior (100 não entra); `>=` inclui.
+- `return` dentro do `for` devolve logo à primeira volta; fora, no fim.
+- `astype(int)` dá erro com NaN: tratar os nulos primeiro.
+- Maiúsculas contam: "O" e "o" são diferentes. Normalizar com `.lower()`.
+- Não chamar `sum`, `len` ou `list` a variáveis: escondem a função.
+- Dinheiro em float: `round(x, 2)` ao mostrar.
+
+## Parênteses
+- `[]` cria listas e vai buscar (`names[0]`, `person["name"]`).
+- `{}` cria dicionários (`{"name": "Ana"}`).
+- `()` chama funções (`print(x)`, `sum(numbers)`).
+
+## Python base
+- `for item in items:` percorre uma lista.
+- `for i, item in enumerate(items):` posição e valor (começa em 0).
+- `def add(a, b): return a + b`: definir e depois chamar.
+- `sum(numbers)`, `len(numbers)`: soma e contagem.
+- `lst.append(x)`: acrescentar a uma lista.
+- `[x for x in values if x > 100]`: filtrar com list comprehension.
+- `for key, value in d.items():` percorrer um dicionário.
+- `d[key] = value`: criar ou atualizar uma chave.
+- `d.get(key, 0)`: valor por defeito se a chave não existir.
+- `key in d`: a chave já existe?
+- `text.lower().split()`: minúsculas e partir em palavras.
+- Group by manual: `totals[k] = totals.get(k, 0) + value`.
+
+## NumPy
+- `np.array(list)`: criar a partir de lista.
+- `.shape`, `.dtype`, `.ndim`: propriedades.
+- `.reshape(2, 3)`: 2 linhas, 3 colunas.
+- `np.arange(0, 16, 5)`: de 0 a 15, passo 5.
+- `np.linspace(0, 1, 5)`: 5 valores igualmente espaçados.
+- `a[0:3]`: 3 primeiros; `a[::2]`: um sim, outro não.
+- `m[1, 2]`: linha 1, coluna 2; `m[0, :]`: linha inteira; `m[:, -1]`: última coluna.
+
+## Series
+- `s.sort_values(ascending=False)`: ordenar do maior para o menor.
+- `s.isna().sum()`: contar nulos.
+- `s.fillna(0)`: preencher nulos.
+- `s.astype(int)`: converter tipo.
+- `s > 100`: máscara (True/False); `s[s > 100]`: resultado filtrado.
+- `s.mean()`: média.
+- `s.str.strip()`, `s.str.title()`: limpar texto.
+- (acrescenta aqui o que viste no curso: index por nome, `loc`/`iloc`, etc.)
+
+## DataFrames
+- (vais acrescentando)
