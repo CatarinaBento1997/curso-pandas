@@ -51,6 +51,7 @@
 - `s.mean()`: média.
 - `s.str.strip()`, `s.str.title()`: limpar texto.
 - (acrescenta aqui o que viste no curso: index por nome, `loc`/`iloc`, etc.)
+- .nunique() para contar o numero de valores unicos
 
 ## DataFrames
 - (vais acrescentando)
