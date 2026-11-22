@@ -54,4 +54,7 @@
 - .nunique() para contar o numero de valores unicos
 
 ## DataFrames
-- (vais acrescentando)
+- df["nomecoluna"].isin(["valor 1", "valor 2"])
+- df["nomecoluna"].between(a, b)
+- .query()
+- .rename(columns={"nome atual": "Nome novo", "nome atual2": "Nome novo2})
