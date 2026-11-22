@@ -58,3 +58,7 @@
 - df["nomecoluna"].between(a, b)
 - .query()
 - .rename(columns={"nome atual": "Nome novo", "nome atual2": "Nome novo2})
+- df.to_csv("caminho", index=False), para nao criar uma coluna nova com indices
+- df.assign(novacoluna=expr, outracoluna=expr)
+- np.where(condiçao, resultado se verdadeiro, resultado se falso) para situaçoes simples que nao requerem np.select
+- np.select(conditions, choices, default="None"), conditions é onde definimos as condiçoes, choices o resultado a atribuir a cada condiçao e default o que retorna nos restantes casos
