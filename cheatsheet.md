@@ -62,3 +62,5 @@
 - df.assign(novacoluna=expr, outracoluna=expr)
 - np.where(condiçao, resultado se verdadeiro, resultado se falso) para situaçoes simples que nao requerem np.select
 - np.select(conditions, choices, default="None"), conditions é onde definimos as condiçoes, choices o resultado a atribuir a cada condiçao e default o que retorna nos restantes casos
+- df.sample(n) para retornar n registos aleatorios da tabela
+- df = df.copy() para trabalhar com uma cópia e nao diretamente os dados
