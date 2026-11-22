@@ -64,3 +64,14 @@
 - np.select(conditions, choices, default="None"), conditions é onde definimos as condiçoes, choices o resultado a atribuir a cada condiçao e default o que retorna nos restantes casos
 - df.sample(n) para retornar n registos aleatorios da tabela
 - df = df.copy() para trabalhar com uma cópia e nao diretamente os dados
+
+## Import excel file
+xls = pd.ExcelFile("data/Coffee Shop Sales.xlsx")
+print(xls.sheet_names)
+
+- confirmar que os id são únicos
+stores = transactions[["store_id", "store_location"]].drop_duplicates()
+print(len(stores), stores["store_id"].is_unique)
+
+products = transactions[["product_id", "product_category", "product_type", "product_detail"]].drop_duplicates()
+print(len(products), products["product_id"].is_unique)
