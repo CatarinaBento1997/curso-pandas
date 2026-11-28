@@ -66,6 +66,26 @@
 - np.select(conditions, choices, default="None"), conditions é onde definimos as condiçoes, choices o resultado a atribuir a cada condiçao e default o que retorna nos restantes casos
 - df.sample(n) para retornar n registos aleatorios da tabela
 - df = df.copy() para trabalhar com uma cópia e nao diretamente os dados
+- .agg({"coluna":"function", (...)}) para criarmos varias colunas com funçoes agregadoras sem nome
+- .agg(
+    nome coluna nova = ("coluna", "function"),
+    (...)
+) - para criar varias colunas com funçoes agregadoras e com nome especifico
+- .agg({"coluna":["sum", "mean"], (...)}) - para criar colunas com mais do que uma funçao agregadora para a mesma coluna base
+- pivot_table(
+    index= linhas
+    columns= colunas
+    values= valores
+    aggfunc= funçao
+)
+- .melt(
+    ind_vars=linhas
+    value_vars=valores 
+    var_name=nome da coluna que passou para linhas
+    value_name=nome da coluna com valores
+)
+- .style.background_gradient(cmap="RdYlGn", axis=1) criar heatmap
+
 
 
 ## Import excel file
