@@ -41,6 +41,7 @@
 - `np.linspace(0, 1, 5)`: 5 valores igualmente espaçados.
 - `a[0:3]`: 3 primeiros; `a[::2]`: um sim, outro não.
 - `m[1, 2]`: linha 1, coluna 2; `m[0, :]`: linha inteira; `m[:, -1]`: última coluna.
+- np.isclose(a, b): para comparar dois valores e dar True ou False, se for igual, ou diferente
 
 ## Series
 - `s.sort_values(ascending=False)`: ordenar do maior para o menor.
@@ -52,6 +53,7 @@
 - `s.str.strip()`, `s.str.title()`: limpar texto.
 - (acrescenta aqui o que viste no curso: index por nome, `loc`/`iloc`, etc.)
 - .nunique() para contar o numero de valores unicos
+- .reset_index(drop=True), para criar novo index e remover a coluna com o index anterior
 
 ## DataFrames
 - df["nomecoluna"].isin(["valor 1", "valor 2"])
@@ -64,6 +66,7 @@
 - np.select(conditions, choices, default="None"), conditions é onde definimos as condiçoes, choices o resultado a atribuir a cada condiçao e default o que retorna nos restantes casos
 - df.sample(n) para retornar n registos aleatorios da tabela
 - df = df.copy() para trabalhar com uma cópia e nao diretamente os dados
+
 
 ## Import excel file
 xls = pd.ExcelFile("data/Coffee Shop Sales.xlsx")
