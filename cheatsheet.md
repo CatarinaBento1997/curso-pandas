@@ -85,6 +85,13 @@
     value_name=nome da coluna com valores
 )
 - .style.background_gradient(cmap="RdYlGn", axis=1) criar heatmap
+- df.loc[condição, "coluna"]: das linhas em que a condição é True, a coluna pedida.
+- df[condição]: só filtra linhas, todas as colunas.
+- df.merge(df2, how="", left on="", right on="", indicator=True, validate=""), indicator acrescenta uma coluna que indica se a linha realizou o merge ou nao (both para merge entre as 2 tabelas, only para merge nao efetuado), validate é um validador para verificar o tipo de relaçao no merge, se é one to one, one to many, many to one ou many to many. se houver duplicados dá erro e diz onde estão os duplicados
+- pd.concat(["df", "df2"], ignore_index=True) para fazer append entre duas tabelas e ignore_index=True para criar novo index e remover o antigo
+- .join() semelhante ao merge, mas funciona por indices, não por colunas
+- df[df.duplicated("col", keep=False)]: todas as linhas com chave repetida (keep=False inclui a 1.ª).
+- merge validate: não confiar na mensagem de erro para ver todos; procurar com duplicated().
 
 
 
