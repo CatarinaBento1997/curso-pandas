@@ -92,6 +92,8 @@
 - .join() semelhante ao merge, mas funciona por indices, não por colunas
 - df[df.duplicated("col", keep=False)]: todas as linhas com chave repetida (keep=False inclui a 1.ª).
 - merge validate: não confiar na mensagem de erro para ver todos; procurar com duplicated().
+- f"texto {variavel}": f-string, mete variáveis em texto. {x:02d}: inteiro com 2 dígitos (03).
+- Sem o f à frente, as chavetas ficam literais.
 
 
 
@@ -105,3 +107,75 @@ print(len(stores), stores["store_id"].is_unique)
 
 products = transactions[["product_id", "product_category", "product_type", "product_detail"]].drop_duplicates()
 print(len(products), products["product_id"].is_unique)
+
+
+## Ciclos for (padrões que usei)
+- Percorrer uma lista: `for item in items:` (o que está dentro leva recuo).
+- Acumulador: `total = 0` antes; `total += x` dentro (igual a `total = total + x`).
+- Construir uma lista: `frames = []` antes do ciclo; `frames.append(x)` dentro. A lista criada dentro do ciclo volta a ficar vazia em cada volta.
+- Depois do ciclo, a variável do ciclo guarda só a **última** volta (ex.: `new_df`). Os outros resultados estão na lista.
+- Soma sem ciclo por extenso: `sum(len(frame) for frame in frames)` ("soma o len de cada frame da lista").
+- Se só muda um valor entre blocos repetidos → usar um `for`.
+
+## Ficheiros e pastas
+- `import os`: sem isto dá `NameError`.
+- `os.listdir("pasta")`: lista só os **nomes** dos ficheiros (sem o caminho). Não garante ordem → `sorted(os.listdir(...))`.
+- Para ler: juntar o caminho ao nome (`"pasta/" + name`).
+- `os.makedirs("data/monthly", exist_ok=True)`: cria a pasta, sem erro se já existir.
+- `df.to_csv("data/x.csv", index=False)`: grava. Método do DataFrame. Sem `index=False` aparece `Unnamed: 0`. Sobrescreve sem avisar (nome fixo num ciclo apaga os anteriores).
+
+## Texto (f-strings)
+- `f"texto_{variavel}.csv"`: o `f` à frente deixa meter variáveis em `{}`. Sem o `f`, as chavetas ficam literais.
+- `{month:02d}`: inteiro com 2 dígitos (3 → 03).
+- Texto + número dá `TypeError`: converter com `str(n)`.
+
+## Datas
+- `pd.to_datetime(col)`: texto → datetime. Mais flexível que `astype("datetime64[ns]")` (`format=`, `errors="coerce"`).
+- `.dt.month`, `.dt.year`: partes da data (só depois de converter).
+- `.dt.month` ignora o ano: confirmar com `.dt.year.unique()`.
+
+## Agregar (groupby)
+- `df.groupby("col")[["x"]].sum()`: `[["x"]]` dá DataFrame, `["x"]` dá Series.
+- `.groupby(["a", "b"])`: multi-índice. `.reset_index()` passa-o a colunas; `reset_index(drop=True)` deita fora o índice antigo (usar depois de `sort_values`).
+- `agg` com nomes: `.agg(nome=("coluna", "função"))`. Nome novo sem aspas, par com aspas, sem chavetas, vírgula entre colunas.
+- `agg({"col": [...]})`: várias funções, colunas com 2 níveis. Chave repetida no dicionário: só a última fica, sem erro.
+- `"count"` conta não nulos da coluna; `"size"` conta linhas do grupo.
+- Verificar sempre: a soma dos grupos tem de bater com o total.
+
+## Comparar números
+- Decimais: não usar `==`. `np.isclose(a, b)` ou `round(a, 2) == round(b, 2)`.
+- Inteiros (contagens): `==` serve.
+- Aspas = texto; sem aspas = variável. Se uma função queixa de dtype, ver se passei texto em vez do valor.
+
+## Selecionar e filtrar
+- `df.loc[condição, "coluna"]`: das linhas em que a condição é True, a coluna pedida.
+- `df[condição]`: só filtra linhas, todas as colunas.
+- `df["col"].isin([a, b])`: método com ponto e parênteses, recebe lista. Typo num valor dá 0 linhas, sem erro.
+- `df["col"].between(a, b)`: inclui os dois limites.
+- Máscara com `|` que dá o mesmo que uma só condição: testar cada metade com `.sum()`.
+- `iloc[1]` devolve Series; `iloc[[1]]` devolve DataFrame de 1 linha.
+- `df.sample(n)`: n linhas aleatórias (não confundir com métodos com `__`).
+
+## Criar e mudar colunas
+- `df.assign(nova=expr, outra=expr)`: argumentos com nome, sem `{}`. Devolve cópia: guardar.
+- Dentro do `assign`/`np.where` usar sempre o mesmo DataFrame (um array sem índice entra por posição).
+- `df.rename(columns={"antigo": "novo"})`: sem `columns=` renomeia linhas e não muda nada.
+- Ordem: calcular colunas → renomear → remover (`drop`).
+
+## Juntar tabelas
+- `pd.concat([df1, df2], ignore_index=True)`: empilha linhas (recebe uma **lista**). Sem `ignore_index` o índice repete-se. Colunas com nomes diferentes ficam separadas, com NaN.
+- `a.merge(b, how="left", on="chave")`: acrescenta colunas por chave. `inner` perde linhas sem par; `left` mantém as da esquerda (NaN onde falta par).
+- Chave repetida na direita **multiplica** linhas, sem erro. Prevenir com `validate="many_to_one"` (relações: one_to_one, one_to_many, many_to_one, many_to_many).
+- `indicator=True`: coluna `_merge` (`both`, `left_only`, `right_only`). `.value_counts()` conta; `.unique()` dá os valores distintos.
+- Procurar duplicados: `df[df.duplicated("col", keep=False)]` (`keep=False` inclui a 1.ª ocorrência). Não confiar na mensagem do `validate` para ver todos.
+- `concat` junta linhas (mesmos dados partidos em ficheiros). `merge` junta colunas (dados diferentes sobre as mesmas entidades).
+
+## Validar colunas
+- `set(a.columns) - set(b.columns)`: colunas que `a` tem a mais do que `b`. Vazio `set()` = iguais.
+- `a.columns.tolist()`: lista de nomes, para comparar à vista.
+
+## Verificações que repito
+- Depois de um `merge` ou `concat`: `len()` bate com o esperado?
+- Depois de agrupar: soma dos grupos = total.
+- Depois de gravar: reler o ficheiro e confirmar `shape`.
+- Um ciclo que corre sem erro pode fazer o trabalho a menos: verificar o resultado.
