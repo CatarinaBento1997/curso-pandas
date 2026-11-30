@@ -56,6 +56,7 @@
 - .reset_index(drop=True), para criar novo index e remover a coluna com o index anterior
 
 ## DataFrames
+- pd.DataFrame({"nome coluna": "valores", "nome coluna": ["valor1", "valor2"]})
 - df["nomecoluna"].isin(["valor 1", "valor 2"])
 - df["nomecoluna"].between(a, b)
 - .query()
