@@ -95,6 +95,7 @@
 - merge validate: não confiar na mensagem de erro para ver todos; procurar com duplicated().
 - f"texto {variavel}": f-string, mete variáveis em texto. {x:02d}: inteiro com 2 dígitos (03).
 - Sem o f à frente, as chavetas ficam literais.
+- for name, table in tables.items(): - para dicionarios
 
 
 
