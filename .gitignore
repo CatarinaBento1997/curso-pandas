@@ -2,3 +2,7 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+# Dados grandes de entrada (dataset público, reproduzível)
+data/Coffee Shop Sales.xlsx
+data/Coffee+Shop+Sales.zip
+data/coffeeshoptransactions.csv
