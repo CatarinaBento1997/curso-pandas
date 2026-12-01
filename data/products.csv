@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_price
+P01,Notebook A5,Paper,3.5
+P02,Notebook A4,Paper,5.0
+P03,Pen Blue,Writing,1.2
+P04,Pen Black,Writing,1.2
+P05,Marker Set,Writing,8.9
+P06,Desk Lamp,Office,24.9
+P07,Desk Organizer,Office,12.5
+P08,Monitor Stand,Office,29.9
+P09,USB Hub,Tech,19.9
+P10,Mouse Pad,Tech,6.5
+P11,Headset,Tech,39.9
+P12,Webcam,Tech,34.5
