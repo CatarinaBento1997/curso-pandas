@@ -182,3 +182,101 @@ print(len(products), products["product_id"].is_unique)
 - Depois de agrupar: soma dos grupos = total.
 - Depois de gravar: reler o ficheiro e confirmar `shape`.
 - Um ciclo que corre sem erro pode fazer o trabalho a menos: verificar o resultado.
+
+
+## Dicionários e ciclos
+
+```python
+tables = {"revenue_by_store": revenue_by_store, "revenue_by_month": revenue_by_month}
+
+for name, table in tables.items():      # .items() dá chave + valor
+    table.to_csv(f"data/output/{name}.csv", index=False)
+```
+
+- `.items()` só existe em dicionários (numa lista não existe).
+- Chave = texto (com aspas), valor = variável (sem aspas).
+
+## Contar linhas
+
+- `len(df)` → número de linhas (usar sempre para contar linhas).
+- `df.shape` → `(linhas, colunas)`.
+- `df.size` → linhas × colunas (não é o número de linhas!).
+- `groupby(...).size()` → linhas por grupo, incluindo nulos.
+- `.count()` → só valores não nulos de cada coluna.
+
+## Escolher linhas e colunas (ler e escrever)
+
+```python
+df.loc[mask, "coluna"]                  # ler: linhas filtradas, uma coluna
+df.loc[mask, ["a", "b"]]                # ler: várias colunas
+df.loc[mask, "coluna"] = 0.10           # escrever: só nas linhas da máscara
+```
+
+- Nunca `df[mask, "coluna"]`: dá erro. Com linhas **e** colunas, usa `.loc`.
+- Várias condições: cada uma entre parênteses e ligadas por `&` ou `|`.
+- Se te perderes, guarda a máscara numa variável e testa-a com `.sum()`.
+
+## Valores nulos (NaN)
+
+```python
+df.isna().sum()                         # nulos por coluna
+(df.isna().mean() * 100).round(1)       # percentagem de nulos
+df.drop_duplicates()                    # remove linhas totalmente repetidas
+df["col"] = df["col"].fillna(0)         # preencher (guardar o resultado!)
+df.dropna(subset=["col"])               # remover linhas com nulo nessa coluna
+daily["x"].interpolate()                # série ordenada: preenche entre vizinhos
+```
+
+**Regra:** perguntar sempre *o que quer dizer a célula vazia?*
+
+| Significado | O que fazer |
+|---|---|
+| "Não aconteceu" (sem desconto, sem cupão) | Preencher com valor que o represente (`0`, `"none"`) |
+| "Não sei" (email, cidade, quantidade) | Deixar, ou `"Unknown"`, ou dropar se for essencial |
+| "Não respondeu" (satisfaction) | Deixar como está (a média ignora os nulos) |
+
+- Preencher uma coluna **numérica** com texto (`"n/a"`) transforma-a em texto. Usar `0`.
+- Preencher com a média inventa valores. Evitar quando a ausência tem significado.
+- `groupby` descarta as linhas com nulo na **chave** (a receita desaparece dos totais).
+
+## Tipos: datas, números e categorias
+
+```python
+pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")   # inválidas viram NaT
+s.str.replace(",", ".").astype(float)                   # "12,50" → 12.5
+df["status"] = df["status"].astype("category")          # poucas categorias
+df["status"].memory_usage(deep=True, index=False)       # comparar memória
+pd.read_csv("f.csv", parse_dates=["order_date"])        # o CSV não guarda tipos
+```
+
+- Datas em texto ordenam-se por ordem alfabética (`"sem data"` vem depois de qualquer data).
+- `sum()` sobre texto **junta** os textos, não soma.
+- Depois de gravar e reler um CSV, os tipos perdem-se (datas e categorias voltam a texto).
+- `NaT` (data inválida) faz o `groupby` descartar a linha. Verificar: total − soma por mês = valor das linhas com `NaT`.
+
+## Reestruturar: melt e pivot_table
+
+```python
+long = wide.melt(id_vars=["region", "product"], var_name="month", value_name="sales")
+
+wide_again = long.pivot_table(index=["region", "product"], columns="month",
+                              values="sales", aggfunc="sum", margins=True)
+```
+
+- Correspondência no Power Query: `melt` = **Unpivot**, `pivot_table` = **Pivot Column**.
+- Verificação: linhas do `melt` = linhas antigas × nº de colunas despivotadas.
+- `pivot_table` **ordena o índice** alfabeticamente e as colunas também. Para comparar com a original: `reset_index()`, colunas pela ordem original e ordenar as duas por chave antes de `.equals()`.
+- `margins=True` acrescenta a linha e a coluna `All` (totais). O total do canto bate com o total geral.
+- `wide_again.columns.name = None` só tira a etiqueta `month` do aspeto da tabela.
+
+## apply vs vetorização
+
+```python
+def get_discount(row):                  # recebe UMA linha, devolve UM valor
+    if row["customer_type"] == "business" and row["quantity"] >= 5:
+        return 0.10                     # return em cada ramo!
+    elif row["customer_type"] == "retail" and row["quantity"] >= 10:
+        return 0.05
+    return 0
+
+discount_apply = df.apply(get_discount, axis=1)     # lento:
