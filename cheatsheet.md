@@ -96,6 +96,7 @@
 - f"texto {variavel}": f-string, mete variáveis em texto. {x:02d}: inteiro com 2 dígitos (03).
 - Sem o f à frente, as chavetas ficam literais.
 - for name, table in tables.items(): - para dicionarios
+- df.equals(df2) para comparar se as df são iguais. Para o resultado ser true, é necessário ser igual integralmente, todos os valores devem estar exatamente na mesma posição
 
 
 
