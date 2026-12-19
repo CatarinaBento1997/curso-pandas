@@ -392,19 +392,19 @@ Python · pandas · NumPy · Jupyter Notebook
 | Path | Content |
 |---|---|
 | `exercicios.ipynb` | E01 – Python fundamentals |
-| `e02_...ipynb` | E02 – pandas pitfalls |
-| `e03_...ipynb` | E03 – DataFrames: first steps |
-| `e04_...ipynb` | E04 – DataFrames: first look at real data |
-| `e05_...ipynb` | E05 – `loc`, `iloc` and filtering |
-| `e06_...ipynb` | E06 – Sorting and new columns |
-| `e07_...ipynb` | E07 – Aggregations |
-| `e08_...ipynb` | E08 – Joins |
-| `e09_...ipynb` | E09 – Concatenation |
+| `e02_armadilhas.ipynb` | E02 – pandas pitfalls |
+| `e03_dataframes.ipynb` | E03 – DataFrames: first steps |
+| `e04_dataframes.ipynb` | E04 – DataFrames: first look at real data |
+| `e05_loc_iloc.ipynb` | E05 – `loc`, `iloc` and filtering |
+| `e06_sort_select.ipynb` | E06 – Sorting and new columns |
+| `e07_aggregations.ipynb` | E07 – Aggregations |
+| `e08_join.ipynb` | E08 – Joins |
+| `e09_concat.ipynb` | E09 – Concatenation |
 | `e10_workingwithcoffeesales.ipynb` | E10 – Coffee Shop sales analysis |
-| `e11_...ipynb` | E11 – Missing values |
-| `e12_...ipynb` | E12 – Data types |
-| `e13_...ipynb` | E13 – Reshaping with `melt` and `pivot_table` |
-| `e14_...ipynb` | E14 – `apply` vs vectorisation |
+| `e11_missing_values.ipynb` | E11 – Missing values |
+| `e12_types.ipynb` | E12 – Data types |
+| `e13_metl.ipynb` | E13 – Reshaping with `melt` and `pivot_table` |
+| `e14_apply.ipynb` | E14 – `apply` vs vectorisation |
 | `data/` | Input datasets (Coffee Shop dataset not versioned, see *How to reproduce*) |
 | `data/monthly/` | Monthly files created in E09 |
 | `data/output/` | Output CSV files |
