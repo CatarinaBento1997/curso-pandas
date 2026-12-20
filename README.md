@@ -24,6 +24,8 @@ Every exercise ends with a **validation step**: totals, row counts and shapes ar
 | E12 | 🔤 Data types | dates, decimal commas, categories, silent vs visible errors |
 | E13 | 🔄 Reshaping | `melt`, `pivot_table`, `margins`, `.equals()` |
 | E14 | ⚡ `apply` vs vectorisation | performance comparison on 200,000 rows |
+| E15 | 📈 Time series | `resample`, `rolling`, `pct_change`, `shift` |
+| E16 | 🏠 **Project 2: Airbnb Lisbon EDA** | cleaning, `groupby`, correlation, reviews over time |
 
 ---
 
@@ -370,6 +372,46 @@ The same business rule written in two ways, on **200,000 rows**, comparing speed
 
 ---
 
+# 🏠 E16 – Project 2: Airbnb Lisbon EDA
+
+Exploratory analysis of the Airbnb market in the Lisbon area, from cleaning to conclusions.
+
+## 🎯 Question
+
+How do prices, ratings and supply vary across room types and municipalities, and how did reviews evolve over time?
+
+## 📦 Dataset
+
+**Inside Airbnb, Lisbon** ([insideairbnb.com/get-the-data](https://insideairbnb.com/get-the-data/)), scrape of September 2022.
+
+| File | Rows |
+|---|---|
+| `listings.csv` | 19,651 listings (12 of 75 columns used) |
+| `reviews.csv` | 1,074,244 reviews (only the date column used) |
+
+## 📊 Key results
+
+- **Price depends on room type:** median 115 for an entire home, 57 for a private room, 27 for a shared room.
+- **Supply is concentrated:** the municipality of Lisbon has 13,629 of the 19,651 listings (~69%).
+- **The mean misleads:** mean price 142.8 vs median 100, pulled up by extreme values (maximum 22,000).
+- **Price and rating are not linearly related:** correlation of 0.02 across 17,717 rated listings.
+- **Multi-listing hosts dominate:** 72.9% of listings belong to hosts with more than one listing.
+- **Pandemic effect:** 401 reviews in April 2020 vs 19,837 in April 2019; the 2020 total was 67.4% below 2019.
+
+## ⚠️ Limitations
+
+Single snapshot (September 2022); prices are asking prices, not paid prices; reviews are not bookings; 2022 is incomplete (data ends 14 September).
+
+## ▶️ How to reproduce
+
+The data is not included in the repository (large files).
+
+1. Download `listings.csv` and `reviews.csv` for Lisbon (September 2022) from Inside Airbnb
+2. Save them in `data/airbnb/`
+3. Run `e16_airbnb_lisboa.ipynb`
+
+---
+
 ## 💡 Lessons learned
 
 - **Joins can silently change the number of rows.** An `inner` join dropped 13,577 transactions without any warning, and a duplicated key in a dimension multiplied rows. `validate` and `indicator` make these problems visible.
@@ -408,3 +450,6 @@ Python · pandas · NumPy · Jupyter Notebook
 | `data/` | Input datasets (Coffee Shop dataset not versioned, see *How to reproduce*) |
 | `data/monthly/` | Monthly files created in E09 |
 | `data/output/` | Output CSV files |
+| `e15_time_series.ipynb` | E15 – Time series |
+| `e16_airbnb_lisboa.ipynb` | E16 – Airbnb Lisbon EDA |
+| `data/airbnb/` | Inside Airbnb files (not versioned, see Project 2) |
