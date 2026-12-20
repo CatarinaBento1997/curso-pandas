@@ -6,3 +6,5 @@ __pycache__/
 data/Coffee Shop Sales.xlsx
 data/Coffee+Shop+Sales.zip
 data/coffeeshoptransactions.csv
+# Dados grandes do Airbnb (não vão para o GitHub)
+data/airbnb/
