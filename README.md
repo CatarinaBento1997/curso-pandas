@@ -453,6 +453,23 @@ The data is not included in the repository (large files).
 
 ---
 
+# ⏱️ A2 – Phase 2 checkpoint (timed test)
+
+A 60-minute test without notes: clean a dirty sales dataset, build a `pivot_table` and compute monthly variation. Completed in **56 minutes**.
+
+## What it covered
+
+- Removed **9 duplicates** (920 → 911 rows) and profiled nulls in 4 columns, with one written decision per column
+- Converted dates (**7 invalid dates**), decimal-comma prices and categories
+- Built a region × product `pivot_table` with totals, reconciled with the total revenue (**X**)
+- Monthly revenue and month-over-month variation, reconciled with the total: the difference (**X**) is exactly the revenue of the rows with invalid dates
+
+## Lesson
+
+Decisions about nulls change the results. Filling missing quantities with the mean changed the total revenue and which region came first, so the safer choice was to keep them as nulls and say so.
+
+---
+
 ## 💡 Lessons learned
 
 - **Joins can silently change the number of rows.** An `inner` join dropped 13,577 transactions without any warning, and a duplicated key in a dimension multiplied rows. `validate` and `indicator` make these problems visible.
@@ -494,3 +511,4 @@ Python · pandas · NumPy · Jupyter Notebook
 | `e15_time_series.ipynb` | E15 – Time series |
 | `e16_airbnb_lisboa.ipynb` | E16 – Airbnb Lisbon EDA |
 | `data/airbnb/` | Inside Airbnb files (not versioned, see Project 2) |
+| `a2_teste.ipynb` | Phase 2 checkpoint (timed test) |
