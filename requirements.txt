@@ -15,6 +15,7 @@ charset-normalizer==3.5.2
 comm==0.2.3
 debugpy==1.8.22
 defusedxml==0.7.1
+et_xmlfile==2.0.0
 executing==2.3.0
 fastjsonschema==2.22.2
 fqdn==1.6.0
@@ -57,6 +58,7 @@ nest-asyncio2==1.7.4
 notebook==7.6.3
 notebook_shim==0.2.4
 numpy==2.5.4
+openpyxl==3.1.5
 packaging==26.3
 pandas==3.1.0
 pandocfilters==1.5.1
