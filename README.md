@@ -372,6 +372,47 @@ The same business rule written in two ways, on **200,000 rows**, comparing speed
 
 ---
 
+# 📈 E15 – Time series
+
+Monthly aggregation, moving averages and period-over-period comparisons on a daily revenue series (synthetic data).
+
+## 📦 Data
+
+`daily_revenue.csv`: **1,096 daily rows** (2023-01-01 to 2025-12-31). Total revenue: **1,400,959.20**.
+
+## Steps
+
+| Step | Operation | Check |
+|---|---|---|
+| Prepare | `to_datetime` + `set_index`, `index.is_monotonic_increasing` | index is `datetime64`, dates in ascending order ✅ |
+| Monthly | `resample("MS").sum()` | **36 months**; total still 1,400,959.20 ✅ |
+| By hand | `daily.loc["2023-01"]` | 31 days, 21,445.93, equals the first month ✅ |
+| Moving average | `rolling(3).mean()` | first 2 months are `NaN`; March 2023 = 22,887.52 ✅ |
+| Month over month | `pct_change()` | 1 `NaN` |
+| Year over year | `pct_change(12)` | 12 `NaN`s (no 2022 to compare) |
+| Report | `assign` → one table with revenue, `rolling_3m`, `mom_pct`, `yoy_pct` | 36 × 4 |
+
+## 📊 Key results
+
+| | Value |
+|---|---|
+| Annual revenue 2023 / 2024 / 2025 | 388,672.52 / 468,128.18 / 544,158.50 |
+| Annual growth 2024 / 2025 | **+20.4%** / **+16.2%** |
+| Best month | July 2025 (55,881.81) |
+| Worst month | February 2023 (20,954.74) |
+| December vs November | about **+35% to +38%** every year |
+| January vs December | about **−33%** (2024 and 2025) |
+
+## 💡 Conclusions
+
+1. **Growth is slowing:** revenue is always above the same month of the previous year, but the pace drops from +20.4% (2024) to +16.2% (2025).
+2. **Seasonality:** revenue rises from March to July, falls from August to November, and jumps in December (likely Christmas).
+3. **The December peak is not a new level:** January falls about 33% from December, so it is a seasonal peak, not a lasting increase.
+
+> **Pitfall:** in this pandas version `resample("M")` raises a `ValueError`; use `"MS"` (month start) or `"ME"` (month end). Monthly labels with `"MS"` are the first day of the month.
+
+---
+
 # 🏠 E16 – Project 2: Airbnb Lisbon EDA
 
 Exploratory analysis of the Airbnb market in the Lisbon area, from cleaning to conclusions.
