@@ -8,3 +8,4 @@ data/Coffee+Shop+Sales.zip
 data/coffeeshoptransactions.csv
 # Dados grandes do Airbnb (não vão para o GitHub)
 data/airbnb/
+data/*.db
