@@ -280,3 +280,28 @@ def get_discount(row):                  # recebe UMA linha, devolve UM valor
     return 0
 
 discount_apply = df.apply(get_discount, axis=1)     # lento:
+
+## SQLite and sqlalchemy
+
+# sqlite3 (built into Python)
+con = sqlite3.connect("data/x.db")
+df.to_sql("table", con, index=False, if_exists="replace")   # replace = drop and recreate; append = add rows
+pd.read_sql("SELECT ...", con)
+con.close()                                                  # only at the end
+
+# sqlalchemy (engine manages connections)
+engine = create_engine("sqlite:///data/x.db")              # 3 slashes; the file is created on first use
+df.to_sql("table", engine, index=False, if_exists="append")
+with engine.connect() as conn:                               # closes by itself
+    out = pd.read_sql(text("SELECT ... WHERE col = :v"), conn, params={"v": value})
+
+# SQL: order of writing
+# SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT
+# strftime('%Y-%m', date_col) extracts year-month from text dates (SQLite)
+# Single value from a query: .iloc[0, 0]
+
+## Notes
+- `to_sql` returns the rows it wrote, not the table total: check with SELECT COUNT(*)
+- append with different column names -> error; with fewer columns -> NaN in the missing ones
+- Never run an append cell twice: it duplicates data
+- A column in SELECT outside an aggregate must be in the GROUP BY

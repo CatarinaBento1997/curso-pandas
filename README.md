@@ -26,6 +26,8 @@ Every exercise ends with a **validation step**: totals, row counts and shapes ar
 | E14 | ⚡ `apply` vs vectorisation | performance comparison on 200,000 rows |
 | E15 | 📈 Time series | `resample`, `rolling`, `pct_change`, `shift` |
 | E16 | 🏠 **Project 2: Airbnb Lisbon EDA** | cleaning, `groupby`, correlation, reviews over time |
+| E17 | 🗄️ SQLite + pandas | `to_sql`, `read_sql`, `SELECT` / `GROUP BY` / `HAVING` |
+| E18 | 🔌 `sqlalchemy` without ORM | `create_engine`, `replace` vs `append`, parameterised queries |
 
 ---
 
@@ -470,6 +472,46 @@ Decisions about nulls change the results. Filling missing quantities with the me
 
 ---
 
+# 🗄️ E17–E18 – Databases with Python
+
+Saving a table in a **SQLite** database, querying it with SQL written by me, and checking every result against pandas. Data is synthetic (online office supplies store).
+
+## 📦 Data
+
+| File | Rows | Content |
+|---|---|---|
+| `sales_db.csv` | 12,000 | orders from 2024 and 2025 |
+| `sales_new.csv` | 500 | new orders from January 2026 |
+
+## E17 – SQLite + pandas
+
+- `to_sql` saved the DataFrame as a table, `read_sql` ran the queries (`COUNT`, `SUM`, `WHERE`, `GROUP BY`, `HAVING`, `strftime`)
+- Total revenue **1,260,407.83** matches pandas; **456** orders from the North with revenue above 200
+- Revenue by region: North 382,169.16 · South 354,468.47 · East 294,120.39 · West 229,649.81
+- The `order_date` column is stored as `TEXT` (`YYYY-MM-DD`): SQLite has no date type
+- The `.db` file is not versioned (`data/*.db` in `.gitignore`)
+
+## E18 – `sqlalchemy` without ORM
+
+| Step | Rows | Check |
+|---|---|---|
+| `replace` with `sales_db.csv` | 12,000 | ✅ |
+| `append` with `sales_new.csv` | **12,500** | total revenue **1,311,195.52** = sum of both files ✅ |
+| `append` run a second time | 13,000 | ❌ **500 duplicated** `order_id`s |
+| `replace` + a single `append` | 12,500 | ✅ 0 duplicated ids |
+
+Queries with **named parameters** (`:region`, `:min_revenue`) gave 476 (North above 200) and 900 (South above 100), both confirmed in pandas.
+
+| Year | Orders | Revenue |
+|---|---|---|
+| 2024 | 5,943 | 640,868.00 |
+| 2025 | 6,057 | 619,539.83 |
+| 2026 (January only) | 500 | 50,787.69 |
+
+> **`replace` vs `append`:** `replace` drops the table and recreates it, so it is safe to repeat. `append` accumulates, so a script that runs daily can duplicate data unless it checks what is already there (for example by `order_id`).
+
+---
+
 ## 💡 Lessons learned
 
 - **Joins can silently change the number of rows.** An `inner` join dropped 13,577 transactions without any warning, and a duplicated key in a dimension multiplied rows. `validate` and `indicator` make these problems visible.
@@ -480,6 +522,8 @@ Decisions about nulls change the results. Filling missing quantities with the me
 - **CSV files don't keep data types.** Types must be set again when the file is re-read (for example with `parse_dates`).
 - **Same values ≠ same table.** `.equals()` is sensitive to row and column order.
 - **Vectorise first.** `apply` was 25x slower on 200,000 rows.
+- **`append` is not idempotent.** Running the same load twice duplicated 500 rows; `replace` gives the same result every time.
+- **Parameters, not f-strings.** Named parameters keep values separate from the SQL (no SQL injection) and let one query serve many cases.
 
 ---
 
@@ -512,3 +556,5 @@ Python · pandas · NumPy · Jupyter Notebook
 | `e16_airbnb_lisboa.ipynb` | E16 – Airbnb Lisbon EDA |
 | `data/airbnb/` | Inside Airbnb files (not versioned, see Project 2) |
 | `a2_teste.ipynb` | Phase 2 checkpoint (timed test) |
+| `e17_sql.ipynb` | E17 – SQLite + pandas |
+| `e18_sqlalchemy.ipynb` | E18 – `sqlalchemy` without ORM |
