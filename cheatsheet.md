@@ -247,6 +247,47 @@ s.str.replace(",", ".").astype(float)                   # "12,50" → 12.5
 df["status"] = df["status"].astype("category")          # poucas categorias
 df["status"].memory_usage(deep=True, index=False)       # comparar memória
 pd.read_csv("f.csv", parse_dates=["order_date"])        # o CSV não guarda tipos
+## pd.read_csv: most useful arguments
+
+# --- Format of the file ---
+pd.read_csv("f.csv", sep=";")                        # separator (default ",")
+pd.read_csv("f.csv", decimal=",", thousands=".")     # "1.234,50" -> 1234.5 (float)
+pd.read_csv("f.csv", encoding="utf-8")               # try "latin-1" if accents break
+
+# --- Header and column names ---
+pd.read_csv("f.csv", header=None)                    # file has no header row (columns 0, 1, 2...)
+pd.read_csv("f.csv", header=None, names=["id", "date", "city", "price"])   # no header: give the names
+pd.read_csv("f.csv", skiprows=2)                     # skip junk lines at the top
+pd.read_csv("f.csv", skipfooter=1, engine="python")  # skip junk lines at the bottom (needs engine="python")
+
+# --- Which rows and columns to read ---
+pd.read_csv("f.csv", usecols=["id", "city"])         # only these columns (faster, less memory)
+pd.read_csv("f.csv", nrows=1000)                     # only the first 1000 rows (to peek at big files)
+pd.read_csv("f.csv", index_col="id")                 # use a column as the index
+
+# --- Dates ---
+pd.read_csv("f.csv", parse_dates=["date"])                                 # needs a LIST
+pd.read_csv("f.csv", parse_dates=["date"], date_format="%d/%m/%Y")         # exact format (safest)
+pd.read_csv("f.csv", parse_dates=["date"], dayfirst=True)                  # day before month
+
+# --- Types ---
+pd.read_csv("f.csv", dtype={"id": "int32", "city": "category"})            # set types while reading
+pd.read_csv("f.csv", converters={"city": str.upper})                       # apply a function to a column
+
+# --- Missing values ---
+pd.read_csv("f.csv", na_values=["n/d", "-", "sem data"])    # extra texts that mean NaN
+pd.read_csv("f.csv", keep_default_na=False)                 # empty cells stay "" instead of NaN
+
+# --- Big or messy files ---
+for chunk in pd.read_csv("f.csv", chunksize=100_000):       # read in pieces
+    ...                                                       # process each chunk
+pd.read_csv("f.csv", on_bad_lines="skip")                    # skip rows with the wrong number of fields
+
+# --- Adding columns ---
+# read_csv does not add columns by itself:
+#   names=[...]        -> only names the columns of a file WITHOUT a header
+#   .assign(...)       -> add a new column right after reading
+df = pd.read_csv("f.csv").assign(source_file="f.csv")        # e.g. traceability when concatenating files
 ```
 
 - Datas em texto ordenam-se por ordem alfabética (`"sem data"` vem depois de qualquer data).
