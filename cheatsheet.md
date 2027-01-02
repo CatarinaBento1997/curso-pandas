@@ -352,3 +352,41 @@ with engine.connect() as conn:                               # closes by itself
 data["id"]                  # str, int, bool, None -> final value
 data["license"]["name"]     # dict -> one more [] to go inside
 data["topics"][0]           # list -> position (or loop with for)
+
+## APIs with requests
+
+import requests
+
+response = requests.get(url, params={"per_page": 5}, timeout=10)   # params are added to the URL; always set a timeout
+response.status_code     # 200 ok, 404 not found, 4xx client error, 5xx server error
+response.raise_for_status()   # raises HTTPError for 4xx/5xx (WITHOUT it, a 404 does not fail)
+data = response.json()   # dict or list
+
+# Errors (order: most specific first, RequestException last)
+try:
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()
+except requests.exceptions.HTTPError as e: ...
+except requests.exceptions.Timeout: ...
+except requests.exceptions.ConnectionError: ...
+except requests.exceptions.RequestException as e: ...
+
+# Navigating JSON
+data["id"]                 # str, int, bool, None -> final value
+data["license"]["name"]    # dict -> one more key
+data["topics"][0]          # list -> position
+repos[0]["name"]           # list of dicts -> position, then key
+sum(r["stars"] for r in repos)   # sum over a list of dicts
+
+## json_normalize
+df = pd.json_normalize(repos)          # list of dicts -> DataFrame
+# nested dicts become columns "owner.login"; lists stay in one cell (object)
+# a "license" column may remain empty when some values are None
+df[["owner.login", ...]].rename(columns={"owner.login": "owner_login"})   # rename needs columns=
+
+## Notes
+- Dates ending in "Z" are UTC: pd.to_datetime(col, utc=True)
+- Lists can't go to CSV/SQLite as such: ", ".join(list) first
+- Never put API keys or tokens in the code (use .env + .gitignore)
+- A function with try/except returns None on failure; print(result) to see it (Jupyter hides None)
