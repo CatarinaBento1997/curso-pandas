@@ -28,6 +28,8 @@ Every exercise ends with a **validation step**: totals, row counts and shapes ar
 | E16 | 🏠 **Project 2: Airbnb Lisbon EDA** | cleaning, `groupby`, correlation, reviews over time |
 | E17 | 🗄️ SQLite + pandas | `to_sql`, `read_sql`, `SELECT` / `GROUP BY` / `HAVING` |
 | E18 | 🔌 `sqlalchemy` without ORM | `create_engine`, `replace` vs `append`, parameterised queries |
+| E19 | 🌐 First API request | `requests`, `status_code`, JSON structure |
+| E20 | 🧹 API to clean DataFrame | `json_normalize`, error handling, `timeout` |
 
 ---
 
@@ -512,6 +514,34 @@ Queries with **named parameters** (`:region`, `:min_revenue`) gave 476 (North ab
 
 ---
 
+# 🌐 E19–E20 – Working with APIs
+
+Requesting data from the public **GitHub API** (no key needed), exploring the JSON and turning it into a clean table.
+
+## E19 – First API request
+
+- `requests.get` to the `pandas-dev/pandas` repository: `status_code` **200**, response in JSON
+- The response is a **dictionary with 86 keys**: simple values (`str`, `int`, `bool`), nested dictionaries (`owner`, `license`) and a list (`topics`)
+- Nested values need one more key (`data["license"]["name"]`); lists need a position (`data["topics"][0]`)
+- A repository that does not exist returns **404** with a JSON message (`Not Found`); `requests` only raises an error if `raise_for_status()` is called
+- The organisation endpoint with `params={"per_page": 5}` returns a **list of dictionaries**, one per repository
+
+## E20 – JSON to a clean DataFrame
+
+| Step | Result |
+|---|---|
+| `get_repos(org)` with `try/except` for `HTTPError`, `Timeout`, `ConnectionError` and `RequestException` | returns `None` instead of crashing (tested on a missing organisation, `timeout=0.001` and an invalid domain) |
+| `pd.json_normalize(repos)` | **16 × 109**: nested dictionaries become columns (`owner.login`); lists stay in one cell |
+| Select and rename 11 columns | **16 × 11** |
+| Nulls: `language` (5), `license_name` (8) | filled with "No language" / "No license" (an empty cell means *none*, not *unknown*) |
+| Types | dates as `datetime64[us, UTC]`, `language` as `category`, counters as integers |
+| Validation | same number of rows as the raw list; **sum of stars equals the sum over the original JSON** ✅; repository names are unique ✅ |
+| Saving | CSV and SQLite table with `if_exists="replace"`, so running the notebook twice never duplicates rows |
+
+> **Note:** the API returns the *current state* of the repositories (for example, the star count changed by one between two requests), so the data is a snapshot.
+
+---
+
 ## 💡 Lessons learned
 
 - **Joins can silently change the number of rows.** An `inner` join dropped 13,577 transactions without any warning, and a duplicated key in a dimension multiplied rows. `validate` and `indicator` make these problems visible.
@@ -524,6 +554,9 @@ Queries with **named parameters** (`:region`, `:min_revenue`) gave 476 (North ab
 - **Vectorise first.** `apply` was 25x slower on 200,000 rows.
 - **`append` is not idempotent.** Running the same load twice duplicated 500 rows; `replace` gives the same result every time.
 - **Parameters, not f-strings.** Named parameters keep values separate from the SQL (no SQL injection) and let one query serve many cases.
+- **An API error is not a Python error.** A 404 returns normal JSON, and `requests` only raises an exception if `raise_for_status()` is called.
+- **Catch the specific errors first.** `RequestException` is the parent of `HTTPError`, `Timeout` and `ConnectionError`, so it goes last.
+- **Reconcile after flattening.** A sum over the original JSON and a sum over the DataFrame prove that nothing was lost.
 
 ---
 
@@ -558,3 +591,5 @@ Python · pandas · NumPy · Jupyter Notebook
 | `a2_teste.ipynb` | Phase 2 checkpoint (timed test) |
 | `e17_sql.ipynb` | E17 – SQLite + pandas |
 | `e18_sqlalchemy.ipynb` | E18 – `sqlalchemy` without ORM |
+| `e19_api.ipynb` | E19 – First API request |
+| `e20_api_dataframe.ipynb` | E20 – API to clean DataFrame |
