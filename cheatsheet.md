@@ -346,3 +346,9 @@ with engine.connect() as conn:                               # closes by itself
 - append with different column names -> error; with fewer columns -> NaN in the missing ones
 - Never run an append cell twice: it duplicates data
 - A column in SELECT outside an aggregate must be in the GROUP BY
+
+
+# Navigating JSON
+data["id"]                  # str, int, bool, None -> final value
+data["license"]["name"]     # dict -> one more [] to go inside
+data["topics"][0]           # list -> position (or loop with for)
