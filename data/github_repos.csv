@@ -1,0 +1,17 @@
+name,owner_login,language,stargazers_count,forks_count,open_issues_count,license_name,created_at,pushed_at,archived,topics
+pandas,pandas-dev,Python,51096,20985,1785,"BSD 3-Clause ""New"" or ""Revised"" License",2010-08-24 01:37:33+00:00,2027-01-01 21:38:05+00:00,False,"alignment, data-analysis, data-science, flexible, pandas, python"
+pandas-governance,pandas-dev,No language,36,7,6,Creative Commons Zero v1.0 Universal,2016-01-07 01:24:58+00:00,2026-07-24 15:45:34+00:00,False,
+pandas-msgpack,pandas-dev,Python,25,20,7,Other,2017-03-30 13:30:44+00:00,2022-07-21 20:35:36+00:00,True,"data, msgpack, pandas"
+pandas-compat,pandas-dev,Python,7,5,0,"BSD 3-Clause ""New"" or ""Revised"" License",2017-06-10 14:31:39+00:00,2022-06-09 20:49:02+00:00,True,"compatibility, pandas"
+pandas-release,pandas-dev,Python,8,10,16,No license,2018-05-15 17:55:01+00:00,2022-06-15 17:20:10+00:00,True,
+pandas-blog,pandas-dev,Python,8,1,2,No license,2019-01-04 20:34:38+00:00,2020-12-01 08:14:18+00:00,True,
+.github,pandas-dev,No language,3,6,0,No license,2019-08-14 19:58:38+00:00,2026-12-21 23:02:25+00:00,False,
+pandas-user-surveys,pandas-dev,Jupyter Notebook,9,5,1,No license,2019-08-22 15:43:24+00:00,2020-02-20 10:26:47+00:00,True,
+pandas-dev-flaker,pandas-dev,Python,10,7,0,MIT License,2021-04-08 10:50:01+00:00,2022-12-29 17:00:51+00:00,True,"flake8, flake8-plugin, linter, linting-rule, pandas"
+pandas-stubs,pandas-dev,Python,332,237,73,"BSD 3-Clause ""New"" or ""Revised"" License",2022-04-22 21:28:32+00:00,2027-01-02 15:24:57+00:00,False,
+project-management,pandas-dev,No language,0,3,0,No license,2022-11-18 14:04:05+00:00,2022-11-18 14:04:06+00:00,False,
+pandas-benchmarks,pandas-dev,No language,3,2,1,No license,2023-10-22 08:58:31+00:00,2024-01-26 18:45:14+00:00,False,
+github-doc-previewer,pandas-dev,Rust,0,1,1,"BSD 3-Clause ""New"" or ""Revised"" License",2024-01-26 04:26:35+00:00,2024-02-16 14:27:28+00:00,False,
+asv-runner,pandas-dev,Python,4,3,13,"BSD 3-Clause ""New"" or ""Revised"" License",2024-12-18 17:41:05+00:00,2027-01-02 03:37:02+00:00,False,
+pandas-jupyterlite,pandas-dev,No language,1,0,0,No license,2025-03-17 13:04:35+00:00,2025-03-17 13:04:35+00:00,False,
+pandas-dev.github.io,pandas-dev,HTML,1,3,1,No license,2026-03-13 18:01:27+00:00,2027-01-01 21:45:01+00:00,False,
